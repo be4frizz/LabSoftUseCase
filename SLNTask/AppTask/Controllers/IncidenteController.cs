@@ -1,4 +1,4 @@
-﻿using System;
+﻿ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -9,22 +9,22 @@ using AppTask.Models;
 
 namespace AppTask.Controllers
 {
-    public class FuncionariosController : Controller
+    public class IncidenteController : Controller
     {
         private readonly DbTasksContext _context;
 
-        public FuncionariosController(DbTasksContext context)
+        public IncidenteController(DbTasksContext context)
         {
             _context = context;
         }
 
-        // GET: Funcionarios
+        // GET: Incidentes
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Funcionarios.ToListAsync());
+            return View(await _context.Incidentes.ToListAsync());
         }
 
-        // GET: Funcionarios/Details/5
+        // GET: Incidentes/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -32,39 +32,39 @@ namespace AppTask.Controllers
                 return NotFound();
             }
 
-            var funcionario = await _context.Funcionarios
+            var incidente = await _context.Incidentes
                 .FirstOrDefaultAsync(m => m.Codigo == id);
-            if (funcionario == null)
+            if (incidente == null)
             {
                 return NotFound();
             }
 
-            return View(funcionario);
+            return View(incidente);
         }
 
-        // GET: Funcionarios/Create
+        // GET: Incidentes/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: Funcionarios/Create
+        // POST: Incidentes/Create
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Codigo,Nome,Cargo")] Funcionario funcionario)
+        public async Task<IActionResult> Create([Bind("Codigo,DescricaoProblema,DataIncidente,Solucao,Resolvido")] Incidente incidente)
         {
             if (ModelState.IsValid)
             {
-                _context.Add(funcionario);
+                _context.Add(incidente);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            return View(funcionario);
+            return View(incidente);
         }
 
-        // GET: Funcionarios/Edit/5
+        // GET: Incidentes/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -72,22 +72,22 @@ namespace AppTask.Controllers
                 return NotFound();
             }
 
-            var funcionario = await _context.Funcionarios.FindAsync(id);
-            if (funcionario == null)
+            var incidente = await _context.Incidentes.FindAsync(id);
+            if (incidente == null)
             {
                 return NotFound();
             }
-            return View(funcionario);
+            return View(incidente);
         }
 
-        // POST: Funcionarios/Edit/5
+        // POST: Incidentes/Edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Codigo,Nome,Cargo")] Funcionario funcionario)
+        public async Task<IActionResult> Edit(int id, [Bind("Codigo,DescricaoProblema,DataIncidente,Solucao,Resolvido")] Incidente incidente)
         {
-            if (id != funcionario.Codigo)
+            if (id != incidente.Codigo)
             {
                 return NotFound();
             }
@@ -96,12 +96,12 @@ namespace AppTask.Controllers
             {
                 try
                 {
-                    _context.Update(funcionario);
+                    _context.Update(incidente);
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!FuncionarioExists(funcionario.Codigo))
+                    if (!IncidenteExists(incidente.Codigo))
                     {
                         return NotFound();
                     }
@@ -112,10 +112,10 @@ namespace AppTask.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
-            return View(funcionario);
+            return View(incidente);
         }
 
-        // GET: Funcionarios/Delete/5
+        // GET: Incidentes/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -123,34 +123,34 @@ namespace AppTask.Controllers
                 return NotFound();
             }
 
-            var funcionario = await _context.Funcionarios
+            var incidente = await _context.Incidentes
                 .FirstOrDefaultAsync(m => m.Codigo == id);
-            if (funcionario == null)
+            if (incidente == null)
             {
                 return NotFound();
             }
 
-            return View(funcionario);
+            return View(incidente);
         }
 
-        // POST: Funcionarios/Delete/5
+        // POST: Incidentes/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var funcionario = await _context.Funcionarios.FindAsync(id);
-            if (funcionario != null)
+            var incidente = await _context.Incidentes.FindAsync(id);
+            if (incidente != null)
             {
-                _context.Funcionarios.Remove(funcionario);
+                _context.Incidentes.Remove(incidente);
             }
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        private bool FuncionarioExists(int id)
+        private bool IncidenteExists(int id)
         {
-            return _context.Funcionarios.Any(e => e.Codigo == id);
+            return _context.Incidentes.Any(e => e.Codigo == id);
         }
     }
 }
