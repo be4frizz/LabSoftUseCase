@@ -20,6 +20,7 @@ namespace AppTask.Controllers
 
         // GET: Incidentes
         public async Task<IActionResult> Index()
+
         {
             return View(await _context.Incidentes.ToListAsync());
         }
